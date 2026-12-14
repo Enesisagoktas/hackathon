@@ -33,7 +33,8 @@ npm run dev             # http://localhost:3000
 ## Testler
 
 ```bash
-npm run test:units      # birim testleri
+npm run test:units      # birim testleri (veritabanı gerekmez)
+npm run test:registry   # kaynak seçimi testleri (MySQL gerekir)
 npm run test:apply      # başvuru akışı (e-posta göndermez)
 npm run test:e2e        # uçtan uca testler (npm run dev açıkken)
 ```

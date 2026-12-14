@@ -58,7 +58,7 @@ export function SkillHeatmapCard({ role }: { role?: string }) {
 
       {open ? (
         loading ? (
-          <p className="mt-2 text-sm text-slate-500">Cache'teki ilanlar taranıyor…</p>
+          <p className="mt-2 text-sm text-slate-500">Cache&apos;teki ilanlar taranıyor…</p>
         ) : data?.heatmap?.skills?.length ? (
           <div className="mt-3 space-y-2">
             <p className="text-xs text-slate-500">
@@ -83,8 +83,8 @@ export function SkillHeatmapCard({ role }: { role?: string }) {
             </ul>
 
             <p className="text-xs leading-5 text-slate-400">
-              ✓ CV'nde var · ? kısmen eşleşiyor · ✗ CV'nde tespit edilmedi (bilmediğin anlamına
-              gelmez — biliyorsan CV'ne eklemen eşleşmeyi güçlendirir).
+              ✓ CV&apos;nde var · ? kısmen eşleşiyor · ✗ CV&apos;nde tespit edilmedi (bilmediğin anlamına
+              gelmez — biliyorsan CV&apos;ne eklemen eşleşmeyi güçlendirir).
             </p>
           </div>
         ) : (

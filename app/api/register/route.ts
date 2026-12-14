@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { checkRateLimit, getClientIp } from "@/lib/auth/rate-limit";
 import { setSessionCookie } from "@/lib/auth/session";
 import {
   AuthError,
@@ -30,8 +31,24 @@ type RegisterBody = {
  * denenir. Şifre tutmuyorsa 409 döner. (Eski sürüm mevcut hesabın şifresini
  * eziyordu — hesap ele geçirmeye açıktı.)
  */
+const WINDOW_MS = 60 * 60 * 1000;
+/**
+ * Bir IP'den saatte en fazla bu kadar kayıt isteği. Kayıt ucu, var olan
+ * e-postada şifreyi de doğruladığı için girişle aynı kaba kuvvet riskini taşır.
+ */
+const MAX_ATTEMPTS_PER_IP = 20;
+
 export async function POST(request: Request) {
   try {
+    const limit = checkRateLimit(`register:ip:${getClientIp(request)}`, MAX_ATTEMPTS_PER_IP, WINDOW_MS);
+
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { message: "Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin." },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } }
+      );
+    }
+
     const body = (await request.json().catch(() => null)) as RegisterBody | null;
 
     if (!body) {
