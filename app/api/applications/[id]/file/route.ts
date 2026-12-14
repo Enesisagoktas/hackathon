@@ -11,7 +11,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const STORAGE_ROOT = path.resolve(
-  process.env.APPLICATION_FILES_DIR ?? path.join(process.cwd(), "storage", "applications")
+  process.env.APPLICATION_FILES_DIR || path.join(process.cwd(), "storage", "applications")
 );
 
 const CONTENT_TYPES = {

@@ -12,7 +12,7 @@ import type { TailoredCv } from "@/lib/cv/types";
  * düzenleyebilsin diye gerçek paragraf/başlık yapısı üretilir.
  */
 
-const STORAGE_ROOT = process.env.APPLICATION_FILES_DIR ?? path.join(process.cwd(), "storage", "applications");
+const STORAGE_ROOT = process.env.APPLICATION_FILES_DIR || path.join(process.cwd(), "storage", "applications");
 
 export type RenderedCvFiles = {
   pdfPath: string;

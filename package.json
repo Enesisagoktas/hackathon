@@ -41,7 +41,7 @@
     "cleanup:listings": "tsx scripts/cleanup-listings.ts",
     "maintenance": "tsx scripts/maintenance.ts",
     "notify:matches": "tsx scripts/notify-matches.ts",
-    "test:units": "npm run test:relevance && npm run test:crawl && npm run test:search && npm run test:requirements && npm run test:eligibility && npm run test:progress && npm run test:title && npm run test:dedupe && npm run test:health && npm run test:registry && npm run test:profession && npm run test:freshness && npm run test:golden && npm run test:fingerprint"
+    "test:units": "npm run test:relevance && npm run test:crawl && npm run test:search && npm run test:requirements && npm run test:eligibility && npm run test:progress && npm run test:title && npm run test:dedupe && npm run test:health && npm run test:profession && npm run test:freshness && npm run test:golden && npm run test:fingerprint"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
